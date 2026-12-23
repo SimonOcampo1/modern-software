@@ -2,7 +2,7 @@
 
 Una wiki con diccionario y mapa de conceptos sobre las ideas que ordenan el desarrollo de software con IA: context engineering, agentes, orquestación, evals, RAG, desarrollo con agentes, LLMOps y seguridad. La idea es entender la arquitectura de cada tema, no aprender una librería.
 
-**[Ver el sitio](https://modern-software.vercel.app)**
+**[Ver el sitio](https://modern-software-ebon.vercel.app)**
 
 ## Cómo está hecho
 
