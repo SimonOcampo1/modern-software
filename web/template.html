@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Las ideas que ordenan el desarrollo de software con IA: context engineering, agentes, evals, RAG, desarrollo con agentes. Wiki, diccionario y mapa de conceptos.">
+<meta name="theme-color" content="#1a1613">
+<title>Software moderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+<style>
+{{CSS}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://esm.sh/three@0.181.0",
+  "three/": "https://esm.sh/three@0.181.0/",
+  "3d-force-graph": "https://esm.sh/3d-force-graph@1.77.0?external=three&deps=three-forcegraph@1.43.7,three-render-objects@1.46.0",
+  "three-spritetext": "https://esm.sh/three-spritetext@1.9.6?external=three",
+  "d3-force-3d": "https://esm.sh/d3-force-3d@3.0.6"
+} }
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar" data-solid="false">
+  <div class="container nav">
+  <a class="wordmark" href="./">Software moderno</a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#mapa">Mapa</a><a href="#unidades">Unidades</a><a href="#fuentes">Fuentes</a>
+  </nav>
+</div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="emblem" aria-hidden="true"><canvas id="emblem" data-kind="glyph" data-glyph="{}"></canvas></div>
+      <h1 class="hero-title" aria-label="Software moderno">{{TITLE_WORDS}}</h1>
+      <nav class="hero-actions" aria-label="Empezar">
+        <a href="#empezar">Empezar a leer</a>
+        <a href="#mapa">Explorar el mapa</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="container milestone" aria-label="Qué es">
+    <p class="milestone-label">Qué es</p>
+    <p class="milestone-text">Las ideas que ordenan el desarrollo de software con IA, explicadas para entender la arquitectura, no una librería.</p>
+    <p class="milestone-mission">Cada unidad separa el núcleo que dura años de las herramientas que duran meses, y cierra con un proyecto para aplicarla.</p>
+    <p class="milestone-stats"><span class="num">{{N_UNITS}}</span> unidades, <span class="num">{{N_CONCEPTS}}</span> conceptos en el mapa, <span class="num">{{N_WRITTEN}}</span> entradas escritas, <span class="num">{{N_SOURCES}}</span> fuentes verificadas.</p>
+  </section>
+
+  <section class="container" id="mapa">
+    <header class="section-head"><h2>Mapa</h2><p class="lead">Los conceptos del campo y cómo se conectan. Tocá uno para ver qué es, qué necesita y qué destraba; filtrá por unidad o por tipo de relación.</p></header>
+    <div class="tools">
+      <label class="visually-hidden" for="find">Buscar concepto</label>
+      <div class="tools-left">
+        <input id="find" type="search" placeholder="Buscar concepto" list="concept-list" autocomplete="off">
+        <datalist id="concept-list"></datalist>
+        <button type="button" class="chip" id="color-toggle" aria-pressed="false">Color por unidad</button>
+      </div>
+      <div class="chips rel-chips" role="group" aria-label="Relaciones visibles">
+        <button type="button" class="chip" data-rel="requires" aria-pressed="true"><span class="rel-line rel-requires" aria-hidden="true"></span>Necesita</button>
+        <button type="button" class="chip" data-rel="contrasts" aria-pressed="true"><span class="rel-line rel-contrasts" aria-hidden="true"></span>Contrasta</button>
+        <button type="button" class="chip" data-rel="see-also" aria-pressed="true"><span class="rel-line rel-see" aria-hidden="true"></span>Ver también</button>
+      </div>
+      <button type="button" class="chip unit-toggle" id="unit-toggle" aria-expanded="false" aria-controls="unit-chips">Filtrar por unidad</button>
+      <div class="chips unit-chips" id="unit-chips" role="group" aria-label="Filtrar por unidad">{{UNIT_CHIPS}}</div>
+    </div>
+    <div class="stage" id="stage" data-open="false" data-lenis-prevent>
+      <div id="graph" role="img" aria-label="Mapa 3D de conceptos y sus prerequisitos">
+        <noscript><p class="stage-fallback">El mapa necesita JavaScript; las unidades están más abajo.</p></noscript>
+      </div>
+      <p class="stage-hint" id="hint" hidden>Arrastrá para girar, tocá un concepto</p>
+      <aside class="panel" id="panel" aria-label="Concepto elegido" aria-hidden="true">
+        <button type="button" class="panel-close" id="panel-close" aria-label="Cerrar">&times;</button>
+        <div class="panel-body" id="panel-body"></div>
+        <div class="pager">
+          <button type="button" id="prev"><small>Anterior</small><span></span></button>
+          <button type="button" id="next"><small>Siguiente</small><span></span></button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container" id="empezar">
+    <header class="section-head"><h2>Por dónde empezar</h2><p class="lead">Las unidades ya escritas, con núcleo, herramientas fechadas y un proyecto. Las demás tienen su mapa y se van escribiendo.</p></header>
+    <ul class="frontier featured" style="--cols: {{FEATURED_COLS}}">{{FEATURED}}</ul>
+  </section>
+
+  <section class="container" id="unidades">
+    <header class="section-head"><h2>Unidades</h2><p class="lead">De los fundamentos a la seguridad, en el orden en que conviene leerlas.</p></header>
+    <ol class="phases">{{PHASES}}</ol>
+  </section>
+
+  <section class="container" id="fuentes">
+    <header class="section-head"><h2>Fuentes</h2><p class="lead">Artículos, papers, libros y referencias. Cada concepto y cada unidad enlazan las suyas.</p></header>
+    {{SOURCES}}
+  </section>
+</main>
+
+<footer class="container footer"><p>Generado por build.py desde un Markdown por concepto y por unidad.</p></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+window.GRAPH = {{GRAPH}};
+window.REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.lenis = null;
+if (window.Lenis && !REDUCE) {
+  lenis = new Lenis({ lerp: 0.1 });
+  requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
+}
+window.scrollToEl = el => { if (!el) return; lenis ? lenis.scrollTo(el, { offset: -88 }) : el.scrollIntoView(); };
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const el = document.querySelector(a.getAttribute('href'));
+  if (el && lenis) { e.preventDefault(); scrollToEl(el); history.replaceState(null, '', a.getAttribute('href')); }
+}));
+</script>
+
+<script>
+{{SHARED_JS}}
+</script>
+<script type="module">
+const $ = s => document.querySelector(s);
+const nodes = GRAPH.nodes, byId = new Map(nodes.map(n => [n.id, n]));
+const stage = $('#stage'), panel = $('#panel'), body = $('#panel-body');
+const small = matchMedia('(max-width: 900px)').matches;
+const relOn = new Set(['requires', 'contrasts', 'see-also']);
+nodes.forEach(n => { const o = document.createElement('option'); o.value = n.label; $('#concept-list').append(o); });
+
+// colour tokens are oklch; three needs rgb, so resolve each through a 1px canvas
+const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const token = name => {
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return `rgb(${r},${g},${b})`;
+};
+const C = { bg: token('--color-paper'), ink: token('--color-ink'), ink2: token('--color-ink-2'), muted: token('--color-muted'),
+            rule: token('--color-rule'), accent: token('--color-accent') };
+const UNITS = [0, 1, 2, 3, 4, 5].map(i => token(`--unit-${i}`));
+
+// ---- panel ----
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const chips = pairs => pairs.length
+  ? `<ul class="panel-links">${pairs.map(([id, t]) => `<li><button type="button" class="chip" style="--u: var(--unit-${byId.get(id).u})" data-focus="${id}"><span class="swatch"></span>${esc(t)}</button></li>`).join('')}</ul>`
+  : '<p class="panel-none">Ninguno.</p>';
+let current = null;
+function openPanel(n) {
+  current = n;
+  panel.style.setProperty('--u', `var(--unit-${n.u})`);
+  body.innerHTML = `
+    <p class="panel-unit reveal" style="--i:0">${esc(n.unit)}, ${esc(n.tier)}</p>
+    <h3 class="reveal" style="--i:1">${esc(n.label)}</h3>
+    <span class="panel-rule" style="--i:2"></span>
+    <p class="panel-def reveal" style="--i:3">${esc(n.summary)}</p>
+    <p class="panel-state reveal" style="--i:4">${n.written ? 'Entrada completa.' : 'Entrada en preparación.'}</p>
+    <span class="panel-rule" style="--i:5"></span>
+    <div class="reveal" style="--i:6"><h4>Necesita</h4>${chips(n.requires)}<h4>Destraba</h4>${chips(n.unlocks)}</div>
+    <a class="btn reveal" style="--i:7" href="./${n.id}/">${n.written ? 'Leer la entrada' : 'Abrir la página'}</a>`;
+  const prev = nodes[n.i - 1], next = nodes[n.i + 1];
+  $('#prev').disabled = !prev; $('#prev span').textContent = prev ? prev.label : '';
+  $('#next').disabled = !next; $('#next span').textContent = next ? next.label : '';
+  // restart the reveal on every open
+  stage.dataset.open = 'false'; void stage.offsetWidth; stage.dataset.open = 'true';
+  panel.setAttribute('aria-hidden', 'false');
+  body.scrollTop = 0;
+}
+function closePanel() {
+  current = null; stage.dataset.open = 'false'; panel.setAttribute('aria-hidden', 'true');
+  graph && setHighlight(null);
+}
+$('#panel-close').addEventListener('click', closePanel);
+$('#prev').addEventListener('click', () => current && focus(nodes[current.i - 1].id));
+$('#next').addEventListener('click', () => current && focus(nodes[current.i + 1].id));
+document.addEventListener('keydown', e => {
+  if (!current) return;
+  if (e.key === 'Escape') closePanel();
+  if (e.key === 'ArrowRight' && nodes[current.i + 1]) focus(nodes[current.i + 1].id);
+  if (e.key === 'ArrowLeft' && nodes[current.i - 1]) focus(nodes[current.i - 1].id);
+});
+
+// ---- 3D graph ----
+let graph = null, THREE = null, highlight = null, colorOn = localStorage.getItem('ms-color') === '1';
+const colorBtn = $('#color-toggle');
+colorBtn.setAttribute('aria-pressed', String(colorOn));
+colorBtn.addEventListener('click', () => {
+  colorOn = !colorOn; localStorage.setItem('ms-color', colorOn ? '1' : '0');
+  colorBtn.setAttribute('aria-pressed', String(colorOn));
+  objs.forEach((o, id) => o.sphere.material.color.set(colorOn ? UNITS[byId.get(id).u] : C.ink2));
+});
+const objs = new Map();
+function setHighlight(n) {
+  highlight = n ? new Set([n.id, ...n.requires.map(r => r[0]), ...n.unlocks.map(r => r[0])]) : null;
+  objs.forEach((o, id) => {
+    const on = !highlight || highlight.has(id);
+    const base = byId.get(id).written ? 0.95 : 0.55;
+    o.sphere.material.opacity = on ? base : 0.08;
+    o.label.material.opacity = on ? 1 : 0.1;
+    if (o.halo) o.halo.material.opacity = on ? 0.5 : 0.05;
+  });
+  refreshLinks();
+}
+const linkLit = l => { const s = l.source.id ?? l.source, t = l.target.id ?? l.target; return relOn.has(l.type) && (!highlight || (highlight.has(s) && highlight.has(t))); };
+function refreshLinks() {
+  graph.linkVisibility(graph.linkVisibility()).linkColor(graph.linkColor()).linkDirectionalArrowColor(graph.linkDirectionalArrowColor()).linkDirectionalParticles(graph.linkDirectionalParticles());
+}
+function focus(id, scroll) {
+  const n = byId.get(id);
+  if (!n) return;
+  if (scroll) scrollToEl(stage);
+  openPanel(n);
+  if (!graph) return;
+  setHighlight(n);
+  const d = small ? 260 : 170, r = 1 + d / (Math.hypot(n.x, n.y, n.z) || 1);
+  graph.cameraPosition({ x: n.x * r, y: n.y * r, z: n.z * r }, n, REDUCE ? 0 : 900);
+  graph.controls().autoRotate = false;
+  $('#hint').hidden = true; localStorage.setItem('ms-orbit-hint', '1');
+}
+$('#unit-toggle').addEventListener('click', e => {
+  const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  $('#unit-chips').classList.toggle('open', open);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-focus]');
+  if (b) focus(b.dataset.focus, !b.closest('#panel'));
+});
+$('#find').addEventListener('change', e => {
+  const q = e.target.value.trim().toLowerCase();
+  const hit = nodes.find(n => n.label.toLowerCase() === q) || nodes.find(n => n.label.toLowerCase().includes(q));
+  if (q && hit) focus(hit.id);
+});
+
+try {
+  const [{ default: ForceGraph3D }, three, { default: SpriteText }, d3] = await Promise.all([
+    import('3d-force-graph'), import('three'), import('three-spritetext'), import('d3-force-3d')]);
+  THREE = three;
+  const el = $('#graph');
+  graph = new ForceGraph3D(el, { controlType: 'orbit' })
+    .width(el.clientWidth).height(el.clientHeight)
+    .backgroundColor(C.bg)
+    .showNavInfo(false)
+    // the whole layout is computed before the first frame, so the map opens settled and already framed
+    .warmupTicks(400).cooldownTicks(0)
+    .graphData({ nodes, links: GRAPH.links })
+    .nodeLabel(() => '')
+    .nodeThreeObject(n => {
+      const g = new THREE.Group();
+      const radius = 3 + Math.sqrt(n.weight) * 1.6;
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16),
+        new THREE.MeshBasicMaterial({ color: colorOn ? UNITS[n.u] : C.ink2, transparent: true, opacity: n.written ? 0.95 : 0.55 }));
+      g.add(sphere);
+      let halo = null;
+      if (n.written) {
+        halo = new THREE.Mesh(new THREE.TorusGeometry(radius + 2.2, 0.35, 8, 48),
+          new THREE.MeshBasicMaterial({ color: C.accent, transparent: true, opacity: 0.5 }));
+        halo.userData.spin = true;
+        g.add(halo);
+      }
+      const label = new SpriteText(n.label, small ? 5.2 : 4.4);
+      label.fontFace = 'Hanken Grotesk, sans-serif'; label.fontWeight = '600';
+      label.color = C.ink; label.material.transparent = true; label.material.depthWrite = false;
+      label.position.y = -(radius + 6);
+      g.add(label);
+      objs.set(n.id, { sphere, label, halo });
+      return g;
+    })
+    .linkColor(l => {
+      const s = l.source.id ?? l.source, t = l.target.id ?? l.target;
+      if (highlight && !(highlight.has(s) && highlight.has(t))) return 'rgba(0,0,0,0)';
+      return l.type === 'requires' ? C.ink2 : l.type === 'contrasts' ? C.accent : C.muted;
+    })
+    .linkVisibility(l => relOn.has(l.type))
+    .linkOpacity(0.28)
+    .linkWidth(l => l.type === 'requires' ? 0.35 : 0)
+    .linkDirectionalArrowLength(l => l.type === 'requires' ? 2.6 : 0)
+    .linkDirectionalArrowRelPos(0.92)
+    .linkDirectionalArrowColor(l => linkLit(l) ? C.ink2 : 'rgba(0,0,0,0)')
+    .linkDirectionalParticles(l => !REDUCE && !small && l.type === 'requires' && linkLit(l) ? 1 : 0)
+    .linkDirectionalParticleSpeed(0.0045)
+    .linkDirectionalParticleWidth(1.1)
+    .linkDirectionalParticleColor(() => C.accent)
+    .onNodeHover(n => { el.style.cursor = n ? 'pointer' : ''; if (!current) setHighlight(n || null); })
+    .onNodeClick(n => focus(n.id))
+    .onBackgroundClick(() => closePanel());
+
+  window.__atlas = graph;
+  graph.d3Force('charge').strength(-110);
+  graph.d3Force('link').distance(42);
+  // a weak pull to the centre on each axis keeps unlinked concepts in frame (as in the reference atlas)
+  ['x', 'y', 'z'].forEach(a => graph.d3Force(a, d3[`force${a.toUpperCase()}`](0).strength(0.06)));
+  graph.d3Force('collide', d3.forceCollide(n => 3 + Math.sqrt(n.weight) * 1.6 + 8));
+  graph.scene().fog = new THREE.FogExp2(C.bg, 0.0011);
+  const controls = graph.controls();
+  controls.autoRotate = !REDUCE; controls.autoRotateSpeed = 0.35; controls.enableDamping = true; controls.dampingFactor = 0.06; controls.rotateSpeed = 0.7;
+  // the map stays in frame: no panning off into space, zoom bounded around the overview distance (set in overview())
+  controls.enablePan = false;
+  // phones: a vertical swipe scrolls the page; sideways turns the map, a pinch zooms it
+  if (small) {
+    $('#hint').textContent = 'Deslizá de costado para girar, pellizcá para acercar';
+  }
+  // phones render at 3x by default; 1.5x looks the same on dots and lines and costs a quarter of the pixels
+  graph.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+  // the map only renders while its stage is on screen
+  let shown = true;
+  new IntersectionObserver(([e]) => { shown = e.isIntersecting; shown ? graph.resumeAnimation() : graph.pauseAnimation(); }).observe(el);
+  let fitted = false;
+  // overview: close enough that the outer nodes reach the faded edges, the way the AI coding dictionary opens
+  // overview: the closest camera, on the z axis looking at the centroid, at which every node (and room for its
+  // label) projects inside the view; computed from the layout itself, applied instantly
+  function overview(ms) {
+    const ns = graph.graphData().nodes; if (!ns.length) return;
+    const c = ns.reduce((a, n) => ({ x: a.x + n.x / ns.length, y: a.y + n.y / ns.length, z: a.z + n.z / ns.length }), { x: 0, y: 0, z: 0 });
+    const tv = Math.tan(Math.PI / 180 * graph.camera().fov / 2), th = tv * el.clientWidth / el.clientHeight;
+    let d = 0;
+    // the map turns around the vertical axis, so a node's horizontal reach is its radius in the x-z plane;
+    // the edges of the stage fade out, so only the inner ~85% counts as visible
+    ns.forEach(n => { const r = Math.hypot(n.x - c.x, n.z - c.z) + 22, y = Math.abs(n.y - c.y) + 12, z = Math.max(0, n.z - c.z);
+      d = Math.max(d, r / (th * 0.88), y / (tv * 0.8) + z); });
+    controls.minDistance = Math.min(60, d * 0.3); controls.maxDistance = d * 1.4;
+    graph.cameraPosition({ x: c.x, y: c.y, z: c.z + d }, c, ms);
+  }
+  graph.onEngineStop(() => { if (!fitted) { fitted = true; overview(0); } });
+  // halos turn slowly so the frontier reads as alive; nothing else moves on its own
+  (function spin() { if (shown && !REDUCE) objs.forEach(o => { if (o.halo) o.halo.rotation.z += 0.004; }); requestAnimationFrame(spin); })();
+  let gw = 0; new ResizeObserver(() => { if (el.clientWidth !== gw) { gw = el.clientWidth; graph.width(gw).height(el.clientHeight); } }).observe(el);
+
+  const hint = $('#hint');
+  if (!localStorage.getItem('ms-orbit-hint')) {
+    hint.hidden = false;
+    const done = () => { hint.hidden = true; localStorage.setItem('ms-orbit-hint', '1'); controls.autoRotate = false; };
+    el.addEventListener('pointerdown', done, { once: true });
+  } else el.addEventListener('pointerdown', () => { controls.autoRotate = false; }, { once: true });
+
+  document.querySelectorAll('[data-rel]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    on ? relOn.add(b.dataset.rel) : relOn.delete(b.dataset.rel);
+    refreshLinks();
+  }));
+  document.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('[data-unit]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', String(on));
+    closePanel();
+    if (on) {
+      highlight = new Set(nodes.filter(n => n.unit === b.dataset.unit).map(n => n.id));
+      objs.forEach((o, id) => { const k = highlight.has(id); o.sphere.material.opacity = k ? 0.95 : 0.08; o.label.material.opacity = k ? 1 : 0.1; if (o.halo) o.halo.material.opacity = k ? 0.5 : 0.05; });
+      refreshLinks();
+      graph.zoomToFit(REDUCE ? 0 : 700, 40, n => highlight.has(n.id));
+    } else { setHighlight(null); overview(REDUCE ? 0 : 700); }
+  }));
+} catch (err) {
+  console.error(err);
+  $('#graph').innerHTML = '<p class="stage-fallback">No se pudo cargar el mapa 3D. Las unidades están más abajo.</p>';
+}
+</script>
+<script>
+(() => {
+  const bar = document.getElementById('topbar'), hero = document.querySelector('.hero');
+  const edge = () => hero ? hero.offsetHeight - bar.offsetHeight : 40;
+  const set = () => { bar.dataset.solid = String(scrollY > edge()); };
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+})();
+</script>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  // phones: phases fold into an accordion, opened on the one with work left first
+  const mq = matchMedia('(max-width: 700px)'), all = [...document.querySelectorAll('.phase details')];
+  const sync = () => {
+    if (!mq.matches) { all.forEach(d => d.open = true); return; }
+    const first = all.find(d => d.querySelector('.step-done')) || all[0];
+    all.forEach(d => d.open = d === first);
+  };
+  sync(); mq.addEventListener('change', sync);
+  // desktop columns are always open: a click on the head does nothing there
+  // phones: fold and unfold with a transition; [open] is dropped only once the fold has finished
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  all.forEach(d => {
+    const body = d.querySelector('.phase-body');
+    body.addEventListener('transitionend', e => {
+      if (e.target === body && e.propertyName === 'grid-template-rows' && d.classList.contains('shut')) { d.open = false; d.classList.remove('shut'); }
+    });
+    d.querySelector('summary').addEventListener('click', e => {
+      e.preventDefault();
+      if (!mq.matches) return;
+      if (still.matches) { d.open = !d.open; return; }
+      if (d.open && !d.classList.contains('shut')) { d.classList.add('shut'); return; }
+      d.classList.add('shut'); d.open = true;
+      body.offsetHeight;
+      requestAnimationFrame(() => d.classList.remove('shut'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
