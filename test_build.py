@@ -79,6 +79,13 @@ def test_real_site_builds():
     assert all(c["body"] for c in concepts if c["unit"] == "context-engineering")
 
 
+
+def test_force_graph_deps_pinned():
+    """esm.sh resolves unpinned deps to their latest; three-forcegraph 1.44.6 broke the map (22 dic 2026)."""
+    t = (build.ROOT / "web" / "template.html").read_text(encoding="utf-8")
+    assert "deps=three-forcegraph@1.43.7" in t
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
